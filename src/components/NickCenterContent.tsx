@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { TOP_50_NICKFINDER, INITIAL_RANDOM_NICKS, NickVariant, GIRLS_BOYS_NAMES, POPULAR_PAGES, GirlBoyNickname } from "../lib/nickfinderData";
 import { generateAllStyles, DecoratedStyle } from "../lib/fontTransforms";
@@ -26,6 +26,13 @@ export const NickCenterContent: React.FC<NickCenterContentProps> = ({
   const [girlsBoys, setGirlsBoys] = useState<GirlBoyNickname[]>(GIRLS_BOYS_NAMES);
   const [copiedVariant, setCopiedVariant] = useState<string | null>(null);
   const [copiedText, setCopiedText] = useState<string | null>(null);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (searchQuery.trim() && resultsRef.current && window.innerWidth < 768) {
+      resultsRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [searchQuery]);
 
   const handleGenerateAnother = () => {
     let pool = INITIAL_RANDOM_NICKS;
@@ -96,9 +103,12 @@ export const NickCenterContent: React.FC<NickCenterContentProps> = ({
     <div className="flex-1 space-y-3.5">
       {/* Live Search Results (Only shown when searching) */}
       {searchQuery.trim() && (
-        <div className="bg-white rounded-[3px] shadow-[0_1px_1px_rgba(0,0,0,0.1)] border border-[#d2d6de] border-t-[3px] border-t-[#6b93c7] overflow-hidden">
-          <div className="border-b border-[#f4f4f4] px-4 py-2.5 flex items-center justify-between">
-            <h2 className="text-[17px] font-semibold text-[#333] m-0">
+        <div
+          ref={resultsRef}
+          className="scroll-mt-[112px] bg-white rounded-[3px] shadow-[0_1px_1px_rgba(0,0,0,0.1)] border border-[#d2d6de] border-t-[3px] border-t-[#6b93c7] overflow-hidden"
+        >
+          <div className="border-b border-[#f4f4f4] px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+            <h2 className="text-[15px] sm:text-[17px] font-semibold text-[#333] m-0 truncate">
               {t.mainTitle?.includes("Générateur de Pseudo") ? (
                 <>Surnoms pour &quot;<span className="text-[#0055ff]">{searchQuery}</span>&quot;:</>
               ) : t.mainTitle?.includes("Nombres para Free Fire") ? (
@@ -130,32 +140,48 @@ export const NickCenterContent: React.FC<NickCenterContentProps> = ({
             </span>
           </div>
           <div className="p-2 sm:p-2.5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-2">
-              {searchStyles.map((item) => (
-                <div
-                  key={item.id}
-                  onClick={() => handleCopy(item.styled)}
-                  className="border border-[#eeeeee] p-2 sm:p-2.5 text-center cursor-pointer transition-colors hover:border-[#0055ff] hover:bg-[#fbfcfd]"
-                >
-                  <div className="text-[15px] sm:text-[16px] font-medium text-gray-900 truncate" title={item.styled}>
-                    {item.styled}
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-2">
+              {searchStyles.map((item) => {
+                const isCopied = copiedVariant === item.styled;
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => handleCopy(item.styled)}
+                    className={`border p-2.5 rounded-[4px] sm:rounded-none text-center cursor-pointer transition-colors active:scale-[0.98] ${
+                      isCopied
+                        ? "bg-[#b2ffb5] border-[#00a65a]"
+                        : "border-[#eeeeee] bg-white hover:border-[#0055ff] hover:bg-[#fbfcfd]"
+                    }`}
+                  >
+                    <div className="text-[14px] sm:text-[16px] font-medium text-gray-900 truncate" title={item.styled}>
+                      {item.styled}
+                    </div>
+                    <div className="text-[11px] sm:text-[12px] mt-1 font-semibold">
+                      {isCopied ? (
+                        <span className="text-[#00a65a]">Copied!</span>
+                      ) : (
+                        <>
+                          <span className="text-[#2c6da5] sm:hidden">Tap to copy</span>
+                          <span className="hidden sm:inline font-mono">
+                            <span className="text-[#00a65a] font-semibold mr-2">+1</span>
+                            <span className="text-[#b4610f]">-0</span>
+                          </span>
+                        </>
+                      )}
+                    </div>
                   </div>
-                  <div className="text-[12px] mt-1 font-mono">
-                    <span className="text-[#00a65a] font-semibold mr-2">+1</span>
-                    <span className="text-[#b4610f]">-0</span>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
       )}
 
       {/* Main Title & Description Box — matches nickfinder.com & translated dynamically */}
-      <div className="bg-white rounded-[3px] shadow-[0_1px_1px_rgba(0,0,0,0.1)] border border-[#d2d6de] border-t-[3px] border-t-[#6b93c7] p-4 sm:p-5">
-        <h1 className="text-[22px] sm:text-[25px] font-bold text-[#222] m-0 leading-tight">
+      <div className="bg-white rounded-[3px] shadow-[0_1px_1px_rgba(0,0,0,0.1)] border border-[#d2d6de] border-t-[3px] border-t-[#6b93c7] p-3 sm:p-5">
+        <h1 className="text-[19px] sm:text-[25px] font-bold text-[#222] m-0 leading-snug">
           {t.mainTitle || "Nickname & Username Generator 🏆"}
-          <span className="text-[13px] font-normal text-gray-600 font-mono tracking-normal ml-2">
+          <span className="block sm:inline text-[12px] sm:text-[13px] font-normal text-gray-600 font-mono tracking-normal mt-1 sm:mt-0 sm:ml-2 truncate">
             {" "}『sʜʀᴋ』•ᴮᴬᴰʙᴏʏツ, ꧁༺₦Ї₦ℑ₳༻꧂, ༄ᶦᶰᵈ᭄✿Gᴀᴍᴇʀ࿐, 𝓑𝓻𝓸𝓴𝓮𝓷 𝓗𝓮𝓪𝓻𝓽♡...
           </span>
         </h1>
@@ -168,24 +194,49 @@ export const NickCenterContent: React.FC<NickCenterContentProps> = ({
             {t.p2}
           </p>
         </div>
+
+        {/* Mobile Quick Category Pills (1-tap access, no hamburger menu needed) */}
+        <div className="md:hidden mt-2.5 -mx-1 px-1 flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {[
+            { label: "Free Fire", href: "/freefire" },
+            { label: "Guild Names", href: "/free-fire-guild-name" },
+            { label: "FF Style", href: "/ff-name-style" },
+            { label: "PUBG", href: "/pubg-stylish-name" },
+            { label: "Stylish Text", href: "/stylish-text" },
+            { label: "Instagram", href: "/instagram" },
+            { label: "Cute", href: "/cute-names" },
+            { label: "Devil", href: "/devil-names" },
+          ].map((pill) => (
+            <Link
+              key={pill.href}
+              href={pill.href}
+              className="shrink-0 rounded-full border border-[#c8d6e5] bg-[#f4f8fc] px-3 py-1 text-[12px] font-semibold text-[#2c6da5] active:bg-[#3c8dbc] active:text-white transition-colors"
+            >
+              {pill.label}
+            </Link>
+          ))}
+        </div>
       </div>
 
       {/* Random Nicknames Box (Matches Competitor Generator Area) */}
       <div className="bg-white rounded-[3px] shadow-[0_1px_1px_rgba(0,0,0,0.1)] border border-[#d2d6de] border-t-[3px] border-t-[#6b93c7] overflow-hidden">
-        <div className="border-b border-[#f4f4f4] px-4 py-2.5">
-          <h2 className="text-[17px] font-semibold text-[#333] m-0">{t.randomNicknames}</h2>
+        <div className="border-b border-[#f4f4f4] px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+          <h2 className="text-[16px] sm:text-[17px] font-semibold text-[#333] m-0">{t.randomNicknames}</h2>
+          <span className="md:hidden text-[11px] font-medium text-[#2c6da5] bg-[#eef5fc] px-2 py-0.5 rounded-full shrink-0">
+            Tap to copy
+          </span>
         </div>
-        <div className="p-4">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div className="p-3 sm:p-4">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
             {/* Left 4 rounded pill buttons with competitor generator_area background */}
-            <div className="md:col-span-7 bg-[#ebe9f5] border border-[#c3bce7] rounded-[3px] p-3 space-y-2 text-center">
+            <div className="md:col-span-7 bg-[#ebe9f5] border border-[#c3bce7] rounded-[6px] sm:rounded-[3px] p-2.5 sm:p-3 space-y-2 text-center">
               {randomNicks.map((nick, idx) => {
                 const isCopied = copiedVariant === nick;
                 return (
                   <button
                     key={idx}
                     onClick={() => handleCopy(nick)}
-                    className={`w-[85%] max-w-[280px] mx-auto block rounded-[30px] border py-2 px-3 text-center text-[15px] font-medium shadow-[1px_1px_1px_1px_rgb(214_210_233)] transition-all cursor-pointer truncate ${
+                    className={`w-full sm:w-[85%] max-w-[320px] mx-auto block rounded-[30px] border py-2.5 sm:py-2 px-3 text-center text-[15px] font-medium shadow-[1px_1px_1px_1px_rgb(214_210_233)] transition-all cursor-pointer truncate ${
                       isCopied
                         ? "border-[#00a65a] text-[#222] bg-[#b2ffb5]"
                         : "border-[#e2e4ea] bg-[#fdfdfd] text-[#222] hover:bg-white hover:border-[#3c8dbc]"
@@ -218,7 +269,7 @@ export const NickCenterContent: React.FC<NickCenterContentProps> = ({
                 value={firstLetterFilter}
                 onChange={(e) => setFirstLetterFilter(e.target.value)}
                 placeholder={t.firstLetters}
-                className="w-full rounded-[2px] border border-[#d2d6de] bg-white px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:border-[#00c0ef] focus:outline-none"
+                className="w-full rounded-[4px] sm:rounded-[2px] border border-[#d2d6de] bg-white px-3 py-2.5 sm:py-2 text-[16px] sm:text-sm text-gray-800 placeholder-gray-400 focus:border-[#00c0ef] focus:outline-none"
               />
 
               <button
@@ -234,11 +285,12 @@ export const NickCenterContent: React.FC<NickCenterContentProps> = ({
 
       {/* Top 50 stylish nicknames Box */}
       <div className="bg-white rounded-[3px] shadow-[0_1px_1px_rgba(0,0,0,0.1)] border border-[#d2d6de] border-t-[3px] border-t-[#6b93c7] overflow-hidden">
-        <div className="border-b border-[#f4f4f4] px-4 py-2.5">
-          <h2 className="text-[17px] font-semibold text-[#333] m-0">{t.top50Title}</h2>
+        <div className="border-b border-[#f4f4f4] px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+          <h2 className="text-[16px] sm:text-[17px] font-semibold text-[#333] m-0">{t.top50Title}</h2>
+          <span className="md:hidden text-[11px] text-gray-500 shrink-0">Tap to copy</span>
         </div>
         <div className="p-2 sm:p-2.5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-2">
             {top50.map((item, idx) => {
               const isCopied = copiedVariant === item.name;
               return (
@@ -250,24 +302,30 @@ export const NickCenterContent: React.FC<NickCenterContentProps> = ({
                   }`}
                   title="Click to copy"
                 >
-                  <div className="text-[15px] sm:text-[16px] font-medium text-gray-900 truncate" title={item.name}>
+                  <div className="text-[14px] sm:text-[16px] font-medium text-gray-900 truncate" title={item.name}>
                     {item.name}
                   </div>
-                  <div className="text-[12px] mt-1 font-mono">
-                    <span
-                      onClick={(e) => handleVote(idx, true, e)}
-                      className="text-[#00a65a] font-semibold mr-2 hover:underline cursor-pointer"
-                      title="Vote Up"
-                    >
-                      {item.upvotes}
-                    </span>
-                    <span
-                      onClick={(e) => handleVote(idx, false, e)}
-                      className="text-[#b4610f] hover:underline cursor-pointer"
-                      title="Vote Down"
-                    >
-                      {item.downvotes}
-                    </span>
+                  <div className="text-[11px] sm:text-[12px] mt-1 font-mono">
+                    {isCopied ? (
+                      <span className="text-[#00a65a] font-sans font-semibold">Copied!</span>
+                    ) : (
+                      <>
+                        <span
+                          onClick={(e) => handleVote(idx, true, e)}
+                          className="text-[#00a65a] font-semibold mr-2 hover:underline cursor-pointer"
+                          title="Vote Up"
+                        >
+                          {item.upvotes}
+                        </span>
+                        <span
+                          onClick={(e) => handleVote(idx, false, e)}
+                          className="text-[#b4610f] hover:underline cursor-pointer"
+                          title="Vote Down"
+                        >
+                          {item.downvotes}
+                        </span>
+                      </>
+                    )}
                   </div>
                 </div>
               );

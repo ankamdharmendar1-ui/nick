@@ -99,20 +99,31 @@ export const NickHeader: React.FC<NickHeaderProps> = ({
         </div>
       </div>
 
-      {/* Mobile Search Row (Clean full width, zero overflow, visible Find button) */}
-      <div className="md:hidden px-3 pb-2.5 pt-0.5 border-t border-[#435975]/40">
+      {/* Mobile Search Row (Clean full width, 16px prevents iOS zoom, clear button & crisp tap targets) */}
+      <div className="md:hidden px-3 pb-2.5 pt-1 border-t border-[#435975]/40">
         <form onSubmit={handleFormSubmit} className="flex w-full items-center">
-          <div className="flex w-full overflow-hidden rounded-[2px] bg-white shadow-inner">
+          <div className="flex w-full overflow-hidden rounded-[6px] bg-white shadow-sm ring-1 ring-black/10">
             <input
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder={t.searchPlaceholder}
-              className="flex-1 min-w-0 px-2.5 py-1.5 text-xs text-gray-800 placeholder-gray-400 focus:outline-none"
+              enterKeyHint="search"
+              className="flex-1 min-w-0 px-3 py-2.5 text-[16px] text-gray-800 placeholder-gray-400 focus:outline-none"
             />
+            {searchInput && (
+              <button
+                type="button"
+                onClick={() => setSearchInput("")}
+                className="px-2 text-gray-400 hover:text-gray-600 flex items-center"
+                aria-label="Clear search"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
             <button
               type="submit"
-              className="bg-[#0055ff] px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-blue-700 shrink-0"
+              className="bg-[#0055ff] px-4 py-2.5 text-sm font-bold text-white transition-colors active:bg-blue-800 hover:bg-blue-700 shrink-0"
             >
               {t.findBtn}
             </button>
