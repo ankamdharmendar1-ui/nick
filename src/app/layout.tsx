@@ -3,9 +3,9 @@ import "./globals.css";
 import { getWebApplicationSchema, getFaqSchema, getOrganizationSchema } from "@/lib/seoSchema";
 
 export const metadata: Metadata = {
-  title: "Nickname Generator: Nickname Maker & Stylish Name Writing",
+  title: "Nickname Generator — Cool Nickname Maker & Stylish Names",
   description:
-    "Free online nickname generator, nickname maker, and stylish name creator. Design standout nicknames, stylish font writing, and aesthetic usernames with rare symbols for Free Fire, PUBG, Instagram, and TikTok.",
+    "Free cool nickname generator & maker. Create stylish names, gamer tags, and fancy Unicode text with 1-click copy for Free Fire, PUBG, Instagram & TikTok.",
   keywords: [
     "nickname generator",
     "nickname maker",
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
     canonical: "https://www.nicknamegenerator.io",
   },
   openGraph: {
-    title: "Nickname Generator: Nickname Maker & Stylish Name Writing",
+    title: "Nickname Generator — Cool Nickname Maker & Stylish Names",
     description:
-      "Free online nickname generator, nickname maker, and stylish name creator. Design standout nicknames, stylish font writing, and aesthetic usernames with rare symbols for Free Fire, PUBG, Instagram, and TikTok.",
+      "Free cool nickname generator & maker. Create stylish names, gamer tags, and fancy Unicode text with 1-click copy for Free Fire, PUBG, Instagram & TikTok.",
     url: "https://www.nicknamegenerator.io",
     siteName: "Nicknamegenerator.io",
     locale: "en_US",

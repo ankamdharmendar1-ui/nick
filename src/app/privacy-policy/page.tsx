@@ -5,6 +5,9 @@ import { NickFooter } from "@/components/NickFooter";
 export const metadata = {
   title: "Privacy Policy | Nicknamegenerator.io",
   description: "Privacy Policy and data collection guidelines for Nicknamegenerator.io.",
+  alternates: {
+    canonical: "https://www.nicknamegenerator.io/privacy-policy",
+  },
 };
 
 export default function PrivacyPolicyPage() {

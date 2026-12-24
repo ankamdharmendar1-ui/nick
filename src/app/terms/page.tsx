@@ -5,6 +5,9 @@ import { NickFooter } from "@/components/NickFooter";
 export const metadata = {
   title: "Terms of Use | Nicknamegenerator.io",
   description: "Terms and conditions of use for Nicknamegenerator.io.",
+  alternates: {
+    canonical: "https://www.nicknamegenerator.io/terms",
+  },
 };
 
 export default function TermsPage() {
