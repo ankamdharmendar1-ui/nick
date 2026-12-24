@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ToolPage } from "@/components/ToolPage";
 
 export const metadata: Metadata = {
-  title: "Nicknames for Domain: DOMAIN, DOMAIN, Domain Name Generator",
+  title: "Nickname Domain Generator — Gaming Clan & Website Name Ideas",
   description:
-    "Username generator for Domain – stylish names, fonts & symbols to copy and use. This generator helps you quickly create usernames for Domain and gaming clans.",
+    "Generate catchy nickname domain ideas and brandable gaming clan names. Find short, memorable domain names and copy stylish gamer variants in 1 click.",
   keywords: [
     "nickname domain",
     "nicknames for domain",
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://www.nicknamegenerator.io/domain-names" },
   openGraph: {
-    title: "Nicknames for Domain: DOMAIN, DOMAIN, Domain Name Generator",
+    title: "Nickname Domain Generator — Gaming Clan & Website Name Ideas",
     description:
-      "Username generator for Domain – stylish names, fonts & symbols to copy and use. This generator helps you quickly create usernames for Domain and gaming clans.",
+      "Generate catchy nickname domain ideas and brandable gaming clan names. Find short, memorable domain names and copy stylish gamer variants in 1 click.",
     url: "https://www.nicknamegenerator.io/domain-names",
     siteName: "Nicknamegenerator.io",
     type: "website",

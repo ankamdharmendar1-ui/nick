@@ -1680,23 +1680,29 @@ export const SeoFaqSection: React.FC<SeoFaqSectionProps> = ({ lang = "EN" }) => 
 
         <div className="space-y-2">
           {faqItems.map((item, idx) => {
-            const isOpen = openIndex === idx;
+            const isOpen = isHI ? true : openIndex === idx;
             return (
               <div
                 key={idx}
                 className="overflow-hidden rounded-[3px] border border-[#e2e8f0] bg-white transition-colors"
               >
-                <button
-                  onClick={() => toggleFaq(idx)}
-                  className="flex w-full items-center justify-between p-3.5 text-left text-xs sm:text-sm font-semibold text-[#1e293b] hover:bg-[#f8fafc] transition-colors cursor-pointer"
-                >
-                  <span>{item.q}</span>
-                  <ChevronDown
-                    className={`h-4 w-4 text-[#0055ff] transition-transform duration-200 shrink-0 ml-2 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
+                {isHI ? (
+                  <h4 className="flex w-full items-center justify-between p-3.5 text-left text-xs sm:text-sm font-semibold text-[#1e293b] m-0">
+                    <span>{item.q}</span>
+                  </h4>
+                ) : (
+                  <button
+                    onClick={() => toggleFaq(idx)}
+                    className="flex w-full items-center justify-between p-3.5 text-left text-xs sm:text-sm font-semibold text-[#1e293b] hover:bg-[#f8fafc] transition-colors cursor-pointer"
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 text-[#0055ff] transition-transform duration-200 shrink-0 ml-2 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                )}
                 {isOpen && (
                   <div className="border-t border-[#f1f5f9] bg-[#fafafa] p-3.5 text-xs leading-relaxed text-[#475569] whitespace-pre-line">
                     {item.a}

@@ -17,6 +17,7 @@ import { PasswordGenerator } from "@/components/tools/PasswordGenerator";
 import { DomainNameGenerator } from "@/components/tools/DomainNameGenerator";
 import { FavoritesModal } from "@/components/FavoritesModal";
 import { SeoFaqSection } from "@/components/SeoFaqSection";
+import { HinglishFreeFireSection } from "@/components/HinglishFreeFireSection";
 import { TRANSLATIONS } from "@/lib/translations";
 import { Check, X } from "lucide-react";
 
@@ -335,6 +336,11 @@ export default function HomePage({ initialLang = "EN" }: { initialLang?: string 
                 </div>
                 <DomainNameGenerator onCopySuccess={(text) => showToast(`Copied "${text}"`)} />
               </div>
+            )}
+
+            {/* Hinglish Free Fire section on /hi */}
+            {currentLang === "HI" && (
+              <HinglishFreeFireSection onCopySuccess={(text) => showToast(`Copied "${text}"`)} />
             )}
 
             {/* SEO Informational FAQs below content */}

@@ -73,13 +73,6 @@ export function getWebApplicationSchema() {
       "Gamertag threat score and vibe analyzer",
       "1-click copy to clipboard",
     ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "12400",
-      "bestRating": "5",
-      "worstRating": "1",
-    },
   };
 }
 
