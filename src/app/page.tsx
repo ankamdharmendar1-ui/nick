@@ -19,6 +19,7 @@ import { FavoritesModal } from "@/components/FavoritesModal";
 import { SeoFaqSection } from "@/components/SeoFaqSection";
 import { HinglishFreeFireSection } from "@/components/HinglishFreeFireSection";
 import { TRANSLATIONS } from "@/lib/translations";
+import { getWebApplicationSchema } from "@/lib/seoSchema";
 import { Check, X } from "lucide-react";
 
 function UrlParamWatcher({
@@ -122,6 +123,12 @@ export default function HomePage({ initialLang = "EN" }: { initialLang?: string 
 
   return (
     <div className="min-h-screen bg-[#ecf0f5] text-[#222]">
+      {initialLang === "EN" && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(getWebApplicationSchema()) }}
+        />
+      )}
       {/* Top Header */}
       <NickHeader
         onSearch={handleSearch}

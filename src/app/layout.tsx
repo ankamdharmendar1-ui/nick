@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { getWebApplicationSchema, getFaqSchema, getOrganizationSchema } from "@/lib/seoSchema";
+import { getOrganizationSchema } from "@/lib/seoSchema";
 
 export const metadata: Metadata = {
   title: "Nickname Generator — Cool Nickname Maker & Stylish Names",
@@ -56,8 +56,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const webAppSchema = getWebApplicationSchema();
-  const faqSchema = getFaqSchema();
   const orgSchema = getOrganizationSchema();
 
   return (
@@ -66,14 +64,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       </head>
       <body className="min-h-screen bg-[#ecf0f5] text-[#222] font-sans antialiased">

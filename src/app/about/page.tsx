@@ -6,14 +6,14 @@ import { NickFooter } from "@/components/NickFooter";
 export const metadata: Metadata = {
   title: "About Us | Nicknamegenerator.io",
   description:
-    "Learn about Nicknamegenerator.io — the premier nickname and username generator launched in 2026 for Free Fire, PUBG, BGMI, Roblox, Valorant, and social media. Free tool trusted by gamers worldwide.",
+    "Learn about Nicknamegenerator.io — a free online nickname and username generator launched in 2026 for Free Fire, PUBG, BGMI, Roblox, Valorant, and social media.",
   alternates: {
     canonical: "https://www.nicknamegenerator.io/about",
   },
   openGraph: {
     title: "About Us | Nicknamegenerator.io",
     description:
-      "Learn about Nicknamegenerator.io — the premier nickname and username generator launched in 2026 for Free Fire, PUBG, BGMI, and social media.",
+      "Learn about Nicknamegenerator.io — a free online nickname and username generator launched in 2026 for Free Fire, PUBG, BGMI, and social media.",
     url: "https://www.nicknamegenerator.io/about",
     siteName: "Nicknamegenerator.io",
     type: "website",
@@ -82,8 +82,8 @@ export default function AboutPage() {
           </div>
           <div className="p-5 text-[14px] text-gray-700 leading-relaxed space-y-4">
             <p>
-              Welcome to <strong>Nicknamegenerator.io</strong> — the next-generation username generator, nickname creator, and font styler launched in <strong>2026</strong>.
-              Featuring millions of curated gamer tags, Unicode font styles, and aesthetic symbols, our platform is engineered from the ground up to give players and content creators immediate, copy-ready identities across any platform.
+              Welcome to <strong>Nicknamegenerator.io</strong> — a free online username generator, nickname creator, and Unicode font styler launched in <strong>2026</strong>.
+              With curated gamer tags, 60+ Unicode font styles, and copy-ready symbols, our platform helps players and content creators style handles quickly across games and social media.
             </p>
             <p>
               Whether you need a legendary wings gamertag for <strong>Free Fire</strong>, a conqueror crown tag for <strong>PUBG Mobile / BGMI</strong>, a stylish couple name from our <Link href="/names-mixer" className="text-[#2c6da5] hover:underline font-semibold">Names Mixer</Link>, or an aesthetic cursive handle for <strong>Instagram</strong> and <strong>TikTok</strong> — find it here in seconds with 1-click clipboard copying.
@@ -99,8 +99,8 @@ export default function AboutPage() {
           <div className="p-5 text-[14px] text-gray-700 leading-relaxed">
             <p>
               For years, gamers looking for cool gamertags were forced to navigate cluttered, ad-ridden legacy websites with slow interfaces and broken Unicode symbols that refused to paste into mobile games.
-              We built Nicknamegenerator.io in <strong>2026</strong> to fix that: a clean, lightning-fast, and responsive suite of tools built specifically for modern gamers and social media users worldwide.
-              Our tools are rigorously tested on live gaming engines to ensure that every crown, wing, and custom font renders seamlessly inside game clients.
+              We built Nicknamegenerator.io in <strong>2026</strong> to provide a clean, fast, and mobile-friendly suite of naming tools.
+              Because each game client uses its own font rendering engine and character limits, we recommend checking any copied name inside your game before spending in-game currency to rename.
             </p>
           </div>
         </div>
@@ -113,7 +113,7 @@ export default function AboutPage() {
           <div className="p-5 text-[14px] text-gray-700 leading-relaxed">
             <ul className="list-disc list-inside space-y-2">
               <li><strong>Launched in 2026</strong> — built from scratch with the latest Unicode standards, Next.js performance, and modern responsive design</li>
-              <li><strong>In-game verified</strong> — every symbol, wing bracket, and font style is tested to work directly in Free Fire, PUBG, BGMI, Roblox, and Discord</li>
+              <li><strong>Standard Unicode fonts &amp; symbols</strong> — designed for broad compatibility across modern mobile and desktop apps (individual games may restrict specific glyphs or lengths)</li>
               <li><strong>60+ live font styles</strong> — instantly converts any word into Gothic, Cursive, Small Caps, Double Struck, and weapon-bracketed gamertags</li>
               <li><strong>Multi-language interface</strong> — serving players globally across 12 languages (English, Spanish, French, German, Italian, Portuguese, Hindi, Indonesian, Japanese, Korean, Turkish, and Russian)</li>
               <li><strong>100% free with 1-click copy</strong> — no accounts, no software downloads, and no watermarks</li>

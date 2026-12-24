@@ -266,7 +266,7 @@ const INFO_CARDS_FR: InfoCard[] = [
           pseudos Fortnite
         </Link>{" "}
         et{" "}
-        <Link href="/?q=Free Fire" className="text-[#0055ff] font-medium hover:underline">
+        <Link href="/freefire" className="text-[#0055ff] font-medium hover:underline">
           noms Free Fire
         </Link>
         .
@@ -319,11 +319,11 @@ const FAQ_ITEMS_ES: FaqItem[] = [
     a: (
       <span>
         Escribe tu nombre en la barra de búsqueda y nuestro generador aplica al instante más de 60 estilos de fuentes con alas (꧁꧂), coronas (亗) y símbolos especiales. Crea{" "}
-        <Link href="/?q=Free Fire" className="text-[#0055ff] font-semibold hover:underline">
+        <Link href="/freefire" className="text-[#0055ff] font-semibold hover:underline">
           nombres para Free Fire
         </Link>{" "}
         únicos y cópialo en 1 clic. También explora nuestra colección de{" "}
-        <Link href="/?q=PUBG" className="text-[#0055ff] font-semibold hover:underline">
+        <Link href="/pubg-stylish-name" className="text-[#0055ff] font-semibold hover:underline">
           nombres para PUBG
         </Link>
         .
@@ -411,11 +411,11 @@ const INFO_CARDS_ES: InfoCard[] = [
     body: (
       <span>
         Crea <strong>nombres para Free Fire</strong> y <strong>apodos chidos</strong> con más de 60 estilos de fuentes Unicode. Alas ꧁꧂, coronas 亗 y símbolos especiales para destacarte en el juego. Explora{" "}
-        <Link href="/?q=Free Fire" className="text-[#0055ff] font-medium hover:underline">
+        <Link href="/freefire" className="text-[#0055ff] font-medium hover:underline">
           nombres Free Fire
         </Link>{" "}
         y{" "}
-        <Link href="/?q=PUBG" className="text-[#0055ff] font-medium hover:underline">
+        <Link href="/pubg-stylish-name" className="text-[#0055ff] font-medium hover:underline">
           apodos PUBG
         </Link>
         .
@@ -910,7 +910,7 @@ const INFO_CARDS_ID: InfoCard[] = [
     body: (
       <span>
         Buat <strong>nama FF keren</strong> dan <strong>nickname FF</strong> viral seperti raja buaya dengan sayap ꧁꧂ dan mahkota 亗. Cek koleksi{" "}
-        <Link href="/?q=Free Fire" className="text-[#0055ff] font-medium hover:underline">
+        <Link href="/freefire" className="text-[#0055ff] font-medium hover:underline">
           nama Free Fire
         </Link>
         .
@@ -1021,7 +1021,7 @@ const INFO_CARDS_HI: InfoCard[] = [
     body: (
       <span>
         अपने गेमिंग कैरेक्टर के लिए बेहतरीन <strong>फ्री फायर नेम</strong> और <strong>स्टाइलिश नाम</strong> बनाएं। पंख ꧁꧂ और मुकुट 亗 के साथ। देखें{" "}
-        <Link href="/?q=Free Fire" className="text-[#0055ff] font-medium hover:underline">
+        <Link href="/freefire" className="text-[#0055ff] font-medium hover:underline">
           फ्री फायर निकनेम
         </Link>
         .
@@ -1136,7 +1136,7 @@ const INFO_CARDS_TR: InfoCard[] = [
     body: (
       <span>
         En havalı <strong>PUBG isimleri</strong> ve <strong>Nulls Brawl şekilli nick</strong> seçenekleri burada. Kanatlar ꧁꧂ ve taçlar 亗 ile fark yaratın. İncele:{" "}
-        <Link href="/?q=PUBG" className="text-[#0055ff] font-medium hover:underline">
+        <Link href="/pubg-stylish-name" className="text-[#0055ff] font-medium hover:underline">
           PUBG isimleri
         </Link>
         .
@@ -1255,7 +1255,7 @@ const INFO_CARDS_BR: InfoCard[] = [
     body: (
       <span>
         Descubra <strong>nomes para Free Fire masculino top</strong> e <strong>nomes para colocar no Free Fire</strong> com asas ꧁꧂ e coroas 亗. Explore{" "}
-        <Link href="/?q=Free Fire" className="text-[#0055ff] font-medium hover:underline">
+        <Link href="/freefire" className="text-[#0055ff] font-medium hover:underline">
           nicks Free Fire
         </Link>
         .
@@ -1679,38 +1679,19 @@ export const SeoFaqSection: React.FC<SeoFaqSectionProps> = ({ lang = "EN" }) => 
         </div>
 
         <div className="space-y-2">
-          {faqItems.map((item, idx) => {
-            const isOpen = isHI ? true : openIndex === idx;
-            return (
-              <div
-                key={idx}
-                className="overflow-hidden rounded-[3px] border border-[#e2e8f0] bg-white transition-colors"
-              >
-                {isHI ? (
-                  <h4 className="flex w-full items-center justify-between p-3.5 text-left text-xs sm:text-sm font-semibold text-[#1e293b] m-0">
-                    <span>{item.q}</span>
-                  </h4>
-                ) : (
-                  <button
-                    onClick={() => toggleFaq(idx)}
-                    className="flex w-full items-center justify-between p-3.5 text-left text-xs sm:text-sm font-semibold text-[#1e293b] hover:bg-[#f8fafc] transition-colors cursor-pointer"
-                  >
-                    <span>{item.q}</span>
-                    <ChevronDown
-                      className={`h-4 w-4 text-[#0055ff] transition-transform duration-200 shrink-0 ml-2 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                )}
-                {isOpen && (
-                  <div className="border-t border-[#f1f5f9] bg-[#fafafa] p-3.5 text-xs leading-relaxed text-[#475569] whitespace-pre-line">
-                    {item.a}
-                  </div>
-                )}
+          {faqItems.map((item, idx) => (
+            <div
+              key={idx}
+              className="overflow-hidden rounded-[3px] border border-[#e2e8f0] bg-white transition-colors"
+            >
+              <h4 className="flex w-full items-center justify-between p-3.5 text-left text-xs sm:text-sm font-semibold text-[#1e293b] m-0">
+                <span>{item.q}</span>
+              </h4>
+              <div className="border-t border-[#f1f5f9] bg-[#fafafa] p-3.5 text-xs leading-relaxed text-[#475569] whitespace-pre-line">
+                {item.a}
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     </section>

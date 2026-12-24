@@ -28,9 +28,6 @@ export function getOrganizationSchema() {
         "Portuguese", "Hindi", "Indonesian", "Japanese", "Korean", "Turkish", "Russian"
       ],
     },
-    "sameAs": [
-      "https://www.nicknamegenerator.io",
-    ],
     "knowsAbout": [
       "Nickname Generator",
       "Username Creator",
@@ -48,7 +45,7 @@ export function getWebApplicationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "NicknameGenerator.io - #1 Stylish Gamer & Aesthetic Nickname Maker",
+    "name": "NicknameGenerator.io — Stylish Gamer & Aesthetic Nickname Maker",
     "url": WEBSITE_URL,
     "description": "Generate stylish nicknames, fancy text fonts, and rare symbols for Free Fire, PUBG/BGMI, Valorant, Roblox, Discord, and Instagram. Instant 1-click copy with 60+ Unicode styles.",
     "applicationCategory": "EntertainmentApplication, UtilityApplication",
